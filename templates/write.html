@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ '게시글 수정' if post else '새 글 작성' }} · 모아 게시판{% endblock %}
+{% block content %}
+<a class="back" href="{{ list_url(state) }}">← 게시글 목록</a>
+<div class="page-heading"><div><h1>{{ '게시글 수정' if post else '새 글 작성' }}</h1><p class="muted">게시판에 공유할 이야기를 작성해 주세요.</p></div></div>
+<form method="post" class="panel editor stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="editor-author"><span class="user-icon">{{ g.member.username[0]|upper }}</span><span><small>작성자</small><strong>{{ g.member.username }}</strong></span></div>
+  <label>제목<input type="text" name="title" value="{{ title }}" placeholder="제목을 입력해 주세요" maxlength="100" required></label>
+  <label>내용<textarea name="content" rows="11" maxlength="10000" placeholder="내용을 입력해 주세요" required>{{ content }}</textarea></label>
+  <div class="editor-actions"><a class="button secondary" href="{{ list_url(state) }}">취소</a><button class="button primary" type="submit">{{ '수정 완료' if post else '등록하기' }}</button></div>
+</form>
+{% endblock %}

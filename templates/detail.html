@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · 모아 게시판{% endblock %}
+{% block content %}
+<a class="back" href="{{ list_url(state) }}">← 게시글 목록</a>
+<article class="panel article">
+  <header class="article-heading">
+    <h1>{{ post.title }}</h1>
+    <div class="meta"><span class="user-icon">{{ post.author[0]|upper }}</span><strong>{{ post.author }}</strong><span>{{ post.created_at|kst('%Y.%m.%d %H:%M') }}</span><span>조회 {{ post.views }}</span>{% if post.updated_at %}<span>수정 {{ post.updated_at|kst('%Y.%m.%d %H:%M') }}</span>{% endif %}</div>
+  </header>
+  <div class="article-body">{{ post.content }}</div>
+  <div class="article-actions">
+    <a class="button secondary" href="{{ list_url(state) }}">목록으로</a>
+    {% if post.author == g.member.username %}
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('write', post_id=post.id, page=state.page, q=state.q, mine=1 if state.mine else 0) }}">수정</a>
+      <form method="post" action="{{ url_for('delete', post_id=post.id, page=state.page, q=state.q, mine=1 if state.mine else 0) }}" onsubmit="return confirm('이 게시글을 삭제하시겠습니까?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="button danger">삭제</button></form>
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

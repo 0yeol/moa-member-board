@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ '회원가입' if registering else '로그인' }} · 모아 게시판{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <span class="brand-icon large">m.</span>
+  <h1>{{ '회원가입' if registering else '다시 만나서 반가워요!' }}</h1>
+  <p class="muted">{{ '새로운 계정으로 모아 게시판을 이용해 보세요.' if registering else '로그인하고 게시판에 이야기를 나눠 보세요.' }}</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>아이디<input name="username" type="text" value="{{ username }}" maxlength="24" autocomplete="username" placeholder="아이디를 입력해 주세요" required {% if registering %}minlength="3" pattern="[a-zA-Z0-9_]+"{% endif %}></label>
+    <label>비밀번호<input name="password" type="password" maxlength="128" autocomplete="{{ 'new-password' if registering else 'current-password' }}" placeholder="{{ '8자 이상 입력해 주세요' if registering else '비밀번호를 입력해 주세요' }}" required {% if registering %}minlength="8"{% endif %}></label>
+    {% if registering %}<label>비밀번호 확인<input name="confirm" type="password" autocomplete="new-password" placeholder="비밀번호를 다시 입력해 주세요" minlength="8" maxlength="128" required></label>{% endif %}
+    <button type="submit" class="button primary full">{{ '가입하기' if registering else '로그인' }}</button>
+  </form>
+  <div class="auth-switch">{{ '이미 계정이 있으신가요?' if registering else '아직 회원이 아니신가요?' }} <a href="{{ url_for('login' if registering else 'register') }}">{{ '로그인' if registering else '회원가입' }}</a></div>
+</section>
+{% endblock %}

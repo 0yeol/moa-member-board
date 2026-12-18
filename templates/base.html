@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}모아 게시판{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">m.</span> 모아 게시판</a>
+      {% if g.member %}
+      <div class="account">
+        <span class="user-icon">{{ g.member.username[0]|upper }}</span>
+        <span class="username">{{ g.member.username }}님</span>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button ghost small" type="submit">로그아웃</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="main {% block main_class %}{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="alert {{ category }}" role="status">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>모아 게시판 · 회원제 커뮤니티</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}게시글 목록 · 모아 게시판{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>자유 게시판</h1><p class="muted">자유롭게 이야기를 나누고 소통해 보세요.</p></div>
+  <a class="button primary" href="{{ url_for('write') }}">＋ 새 글 작성</a>
+</div>
+<section class="panel">
+  <div class="panel-top">
+    <div class="tabs">
+      <a class="tab {{ 'active' if not state.mine else '' }}" href="{{ url_for('posts', q=state.q) }}">전체 글</a>
+      <a class="tab {{ 'active' if state.mine else '' }}" href="{{ url_for('posts', q=state.q, mine=1) }}">내 글</a>
+    </div>
+    <form class="search" method="get" action="{{ url_for('posts') }}">
+      {% if state.mine %}<input type="hidden" name="mine" value="1">{% endif %}
+      <input name="q" value="{{ state.q }}" placeholder="제목 또는 내용 검색" maxlength="100" aria-label="제목 또는 내용 검색">
+      <button class="button secondary small" type="submit">검색</button>
+      {% if state.q %}<a class="reset" href="{{ url_for('posts', mine=1 if state.mine else 0) }}">초기화</a>{% endif %}
+    </form>
+  </div>
+  <p class="result-count">총 <strong>{{ pagination.total }}</strong>개의 게시글</p>
+  {% if pagination.items %}
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">번호</th><th scope="col" class="title-column">제목</th><th scope="col">작성자</th><th scope="col">작성일</th><th scope="col">조회</th></tr></thead>
+      <tbody>
+      {% for post in pagination.items %}
+      <tr>
+        <td class="muted">{{ post.id }}</td>
+        <td class="title-column"><a class="post-title" href="{{ url_for('detail', post_id=post.id, page=state.page, q=state.q, mine=1 if state.mine else 0) }}">{{ post.title }}</a></td>
+        <td>{{ post.author }}{% if post.author == g.member.username %} <span class="mine-tag">나</span>{% endif %}</td>
+        <td class="muted">{{ post.created_at|kst }}</td><td class="muted">{{ post.views }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><span class="empty-icon">m.</span><h2>{{ '검색된 게시글이 없습니다.' if state.q else '아직 게시글이 없습니다.' }}</h2><p class="muted">{{ '다른 검색어를 입력해 보세요.' if state.q else '첫 번째 이야기를 작성해 보세요.' }}</p>{% if not state.q %}<a class="button secondary" href="{{ url_for('write') }}">글쓰기</a>{% endif %}</div>
+  {% endif %}
+  {% if pagination.pages > 1 %}
+  <nav class="pagination" aria-label="페이지">
+    {% if pagination.has_prev %}<a href="{{ url_for('posts', page=pagination.prev_num, q=state.q, mine=1 if state.mine else 0) }}" aria-label="이전 페이지">‹</a>{% endif %}
+    {% for page in pagination.iter_pages() %}
+      {% if page %}<a href="{{ url_for('posts', page=page, q=state.q, mine=1 if state.mine else 0) }}" {% if page == state.page %}class="current" aria-current="page"{% endif %}>{{ page }}</a>{% else %}<span>…</span>{% endif %}
+    {% endfor %}
+    {% if pagination.has_next %}<a href="{{ url_for('posts', page=pagination.next_num, q=state.q, mine=1 if state.mine else 0) }}" aria-label="다음 페이지">›</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}
