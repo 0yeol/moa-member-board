@@ -1,11 +1,10 @@
 {% extends 'base.html' %}
-{% block title %}{{ '회원가입' if registering else '로그인' }} · 모아 게시판{% endblock %}
+{% block title %}{{ '회원가입' if registering else '로그인' }} · 게시판{% endblock %}
 {% block main_class %}auth-main{% endblock %}
 {% block content %}
 <section class="auth-card">
-  <span class="brand-icon large">m.</span>
   <h1>{{ '회원가입' if registering else '다시 만나서 반가워요!' }}</h1>
-  <p class="muted">{{ '새로운 계정으로 모아 게시판을 이용해 보세요.' if registering else '로그인하고 게시판에 이야기를 나눠 보세요.' }}</p>
+  <p class="muted">{{ '새로운 계정으로 게시판을 이용해 보세요.' if registering else '로그인하고 게시판에 이야기를 나눠 보세요.' }}</p>
   <form method="post" class="stack">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>아이디<input name="username" type="text" value="{{ username }}" maxlength="24" autocomplete="username" placeholder="아이디를 입력해 주세요" required {% if registering %}minlength="3" pattern="[a-zA-Z0-9_]+"{% endif %}></label>

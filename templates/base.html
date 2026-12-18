@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}모아 게시판{% endblock %}</title>
+  <title>{% block title %}게시판{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">m.</span> 모아 게시판</a>
+      <a class="brand" href="{{ url_for('index') }}">게시판</a>
       {% if g.member %}
       <div class="account">
         <span class="user-icon">{{ g.member.username[0]|upper }}</span>
@@ -28,6 +28,6 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer>모아 게시판 · 회원제 커뮤니티</footer>
+  <footer>회원제 커뮤니티</footer>
 </body>
 </html>

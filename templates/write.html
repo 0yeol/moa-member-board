@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ '게시글 수정' if post else '새 글 작성' }} · 모아 게시판{% endblock %}
+{% block title %}{{ '게시글 수정' if post else '새 글 작성' }} · 게시판{% endblock %}
 {% block content %}
 <a class="back" href="{{ list_url(state) }}">← 게시글 목록</a>
 <div class="page-heading"><div><h1>{{ '게시글 수정' if post else '새 글 작성' }}</h1><p class="muted">게시판에 공유할 이야기를 작성해 주세요.</p></div></div>
